@@ -15,13 +15,19 @@
   // Already settled by now, except when the intro is skipped very early.
   await imagesReady;
   window.cazaOfficeMotion?.start();
-  room.inert=false;room.removeAttribute('aria-hidden');intro.hidden=true;
+  room.inert=false;room.removeAttribute('aria-hidden');
+  // Short dissolve over the identical office: hides sub-pixel and compression differences.
+  skip.hidden=true;intro.style.pointerEvents='none';
+  if(!reduced.matches)await intro.animate([{opacity:1},{opacity:0}],{duration:240,easing:'linear',fill:'forwards'}).finished.catch(()=>{});
+  intro.hidden=true;
  }
  function colorTick(){
   if(finished)return;
   const t=video.currentTime, x=Math.max(0,Math.min(1,(t-4.8)/(6.95-4.8))),p=x*x*(3-2*x);
   const a=[13,27,26],b=[242,232,217];
-  intro.style.background='rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*p)).join(',')+')';
+  // Once the doorway has left the frame, reach the office margin colour (#f8e6d0).
+  const c=[248,230,208],q=Math.max(0,Math.min(1,(t-10.9)/.8));
+  intro.style.background='rgb('+a.map((v,i)=>{const m=v+(b[i]-v)*p;return Math.round(m+(c[i]-m)*q)}).join(',')+')';
   raf=requestAnimationFrame(colorTick);
  }
  skip.addEventListener('click',finish);
