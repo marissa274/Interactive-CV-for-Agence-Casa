@@ -1,16 +1,19 @@
 /* The MP4 already contains the real office behind the opening. The final video
-   frame and the interactive office use the identical source illustration. */
+   frame and the interactive office use the identical source illustration.
+   The tablet thumbnails and the monitor text are baked into the MP4 as well:
+   if they change, the end of the video must be rendered again. */
 (() => {
  const intro=document.querySelector('#intro'), video=document.querySelector('#introVideo');
  const skip=document.querySelector('#skipIntro'), room=document.querySelector('#caza-office-preview');
  if(!intro||!video||!room)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let finished=false,raf=0;
+ // Decode every office image during the intro so nothing is left to wait for at the end.
+ const imagesReady=Promise.all([...room.querySelectorAll('img[src]')].map(image=>image.decode().catch(()=>{})));
  async function finish(){
   if(finished)return;finished=true;cancelAnimationFrame(raf);video.pause();
-  // Keep the doorway frame up until every office screen and thumbnail is decoded.
-  const officeImages=[...room.querySelectorAll('img')];
-  await Promise.all(officeImages.map(image=>image.decode().catch(()=>{})));
+  // Already settled by now, except when the intro is skipped very early.
+  await imagesReady;
   window.cazaOfficeMotion?.start();
   room.inert=false;room.removeAttribute('aria-hidden');intro.hidden=true;
  }
