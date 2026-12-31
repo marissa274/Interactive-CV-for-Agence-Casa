@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aperçu – CV interactif Caza</title>
+  <style>
+    html { color-scheme:light; }
+    body { margin:0; background:#F8F0E4; color:#22201D; font-family:system-ui,sans-serif; }
+    #portfolio { min-height:60vh; display:grid; place-items:center; text-align:center; padding:36px; }
+    #portfolio h1 { font-size:clamp(2rem,6vw,4.5rem); letter-spacing:-.055em; margin:0 0 12px; }
+    #portfolio p { color:#795D42; margin:0; }
+  </style>
+  <script src="./caza-intro.js" defer></script>
+</head>
+<body>
+  <caza-intro next="#portfolio" auto-next></caza-intro>
+  <section id="portfolio"><div><h1>Mon portfolio</h1><p>Emplacement de la prochaine section du CV.</p></div></section>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le bureau de Marissa</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="assets/contact-screen.png" fetchpriority="high">
+<link rel="preload" as="image" href="videos/homematch-thumb.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="videos/girlender-thumb.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="videos/agents-hub-thumb.jpg" fetchpriority="high">
+</head>
+<body>
+<main id="caza-office-preview" inert aria-hidden="true">
+  <div class="stage" aria-label="Bureau illustré de Marissa">
+    <img class="room" src="assets/bureau-caza.webp" alt="Bureau beige et vert forêt, lettres CAZA en relief au mur. Marissa tient sa tablette." />
+    <canvas class="motion" aria-hidden="true"></canvas>
+    <img class="monitor-screen" src="assets/contact-screen.png" alt="Contactez-moi — marissabellebindeki@gmail.com">
+    <div class="tablet" aria-label="Tablette de Marissa" inert>
+      <div class="glass">
+        <div class="tablet-head">
+          <button type="button" class="back" aria-label="Retour au bureau">←</button>
+          <h1>Mes designs</h1>
+          <span class="head-space" aria-hidden="true"></span>
+        </div>
+        <div class="project-view">
+          <button type="button" class="project" data-project="0" aria-label="Voir Nova"><img src="videos/homematch-thumb.jpg" alt="Vignette vidéo Nova"><span>Nova</span></button>
+          <button type="button" class="project" data-project="1" aria-label="Voir Merge"><img src="videos/girlender-thumb.jpg" alt="Vignette vidéo Merge"><span>Merge</span></button>
+          <button type="button" class="project" data-project="2" aria-label="Voir Portfolio"><img src="videos/agents-hub-thumb.jpg" alt="Vignette vidéo Portfolio"><span>Portfolio</span></button>
+        </div>
+        <div class="pagination">
+          <button type="button" class="prev" aria-label="Projet précédent">‹</button>
+          <span class="dots" aria-live="polite"><span></span><span></span><span></span></span>
+          <button type="button" class="next" aria-label="Projet suivant">›</button>
+        </div>
+        <div class="detail" hidden>
+          <button type="button" class="close-detail">← Mes designs</button>
+          <div class="media-frame">
+            <img class="poster" alt="">
+            <video class="project-video" controls playsinline preload="metadata" hidden></video>
+            <button type="button" class="load-video">Ajouter ma vidéo</button>
+            <input type="file" accept="video/*" class="file-input" hidden>
+          </div>
+          <div class="detail-caption"><strong></strong><span>Vidéo à intégrer</span><button class="replace-video" type="button" hidden>Remplacer la vidéo</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="hands" aria-hidden="true"></div>
+    <div class="hands-right" aria-hidden="true"></div>
+    <button type="button" class="open-tablet" aria-label="Cliquez ici pour ouvrir la tablette"></button>
+  </div>
+</main>
+<section id="intro" aria-label="Introduction animée">
+  <video id="introVideo" src="assets/intro-bureau.mp4" muted playsinline preload="auto" aria-label="Ousk’eté ? Chuis icitte ! Je frappe à la bonne Caza. La porte s’ouvre sur le bureau."></video>
+  <button id="skipIntro" type="button">Passer</button>
+</section>
+<script src="office-motion.js" defer></script>
+<script src="script.js" defer></script>
+<script src="intro.js" defer></script>
+</body>
+</html>
